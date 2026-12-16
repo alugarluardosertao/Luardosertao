@@ -1062,7 +1062,12 @@ document.addEventListener('DOMContentLoaded', function() {
   // ENCAMINHAR RESERVA
   // =====================================================
 
+  let enviandoReserva = false;
   enviar.addEventListener('click', function() {
+    if(enviandoReserva) return;
+    enviandoReserva = true;
+    enviar.disabled = true;
+    enviar.textContent = '⏳ ENVIANDO...';
 
     const v = function(id) {
       return document.getElementById(id).value.trim();
@@ -1079,6 +1084,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // CAMPOS OBRIGATÓRIOS
     if(!nome || !telefone || !data || !dias || !pessoas || !tipo) {
       alert('Por favor, preencha todos os campos obrigatórios da reserva.');
+      enviandoReserva = false; enviar.disabled = false; enviar.textContent = '💬 ENCAMINHAR SOLICITAÇÃO';
       return;
     }
 
