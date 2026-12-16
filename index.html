@@ -1097,6 +1097,7 @@ document.addEventListener('DOMContentLoaded', function() {
       Number(pessoas) > 200
     ) {
       alert('Confira o número de diárias e a quantidade de hóspedes.');
+      enviandoReserva = false; enviar.disabled = false; enviar.textContent = '💬 ENCAMINHAR SOLICITAÇÃO';
       return;
     }
 
@@ -1118,6 +1119,7 @@ document.addEventListener('DOMContentLoaded', function() {
       dataEscolhida.getDate() !== Number(partes[2])
     ) {
       alert('Escolha uma data de entrada válida.');
+      enviandoReserva = false; enviar.disabled = false; enviar.textContent = '💬 ENCAMINHAR SOLICITAÇÃO';
       return;
     }
 
