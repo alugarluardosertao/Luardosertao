@@ -606,6 +606,11 @@ h1 {
         <input id="nome" type="text" placeholder="Como podemos chamar você?" autocomplete="name" required>
       </div>
 
+      <div class="campo">
+        <label for="telefone">Seu celular / WhatsApp *</label>
+        <input id="telefone" type="tel" inputmode="tel" placeholder="Ex.: (37) 99999-9999" autocomplete="tel" required>
+      </div>
+
       <div class="dupla">
 
         <div class="campo campo-data">
@@ -1064,6 +1069,7 @@ document.addEventListener('DOMContentLoaded', function() {
     };
 
     const nome = v('nome');
+    const telefone = v('telefone');
     const data = v('data');
     const dias = v('dias');
     const pessoas = v('pessoas');
@@ -1071,7 +1077,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const obs = v('obs');
 
     // CAMPOS OBRIGATÓRIOS
-    if(!nome || !data || !dias || !pessoas || !tipo) {
+    if(!nome || !telefone || !data || !dias || !pessoas || !tipo) {
       alert('Por favor, preencha todos os campos obrigatórios da reserva.');
       return;
     }
@@ -1124,6 +1130,7 @@ document.addEventListener('DOMContentLoaded', function() {
       '📋 *DADOS DA HOSPEDAGEM*',
       '',
       '*Nome do responsável:* ' + nome,
+      '*Celular / WhatsApp:* ' + telefone,
       '*Data de entrada:* ' + dataFormatada,
       '*Quantidade de diárias:* ' + dias,
       '*Quantidade de hóspedes:* ' + pessoas,
@@ -1151,8 +1158,20 @@ document.addEventListener('DOMContentLoaded', function() {
     const link =
       'https://wa.me/5537998372147?text=' + mensagem;
 
-    // ABRIR WHATSAPP
-    window.location.href = link;
+    // GRAVAR SOLICITAÇÃO PENDENTE NA PLANILHA (sem valores internos)
+    const saidaData = new Date(dataEscolhida);
+    saidaData.setDate(saidaData.getDate() + Number(dias));
+    const dados = {
+      nome: nome, telefone: telefone, acomodacao: 'Sítio inteiro',
+      entrada: data, saida: dataLocalISO(saidaData),
+      adultos: Number(pessoas), criancas: 0,
+      tipo: tipo, observacoes: obs
+    };
+    dados.acao = 'solicitar';
+    fetch('https://script.google.com/macros/s/AKfycbz6zPScE3pVddSpDyibYttUTKsfv1Y_9V-Vcfbwop5BfpMyLCd5rZo9888BQ38fwjEi/exec?' + new URLSearchParams(dados).toString(), {mode: 'no-cors'}).catch(function(){}).finally(function() {
+      // ABRIR WHATSAPP DA DALVA
+      window.location.href = link;
+    });
 
   });
 
