@@ -1,86 +1,700 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alugue o Sítio Luar do Sertão</title>
-<meta name="description" content="Aluguel do Sítio Luar do Sertão: piscina, quartos, cozinha, sala e área aberta. Fale com a Dalva pelo WhatsApp.">
-<meta property="og:title" content="Alugue o Sítio Luar do Sertão">
-<meta property="og:description" content="Consulte datas disponíveis pelo WhatsApp.">
+
+<title>Sítio Luar do Sertão | Hospedagem e Eventos</title>
+
+<meta name="description" content="Conheça e reserve o Sítio Luar do Sertão. Um espaço especial para momentos inesquecíveis. Consulte disponibilidade pelo WhatsApp.">
+
+<meta property="og:title" content="Sítio Luar do Sertão">
+<meta property="og:description" content="Seu próximo momento especial começa aqui. Consulte datas e faça sua reserva.">
 <meta property="og:type" content="website">
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-body{min-height:100vh;background:linear-gradient(180deg,#0b5fa5,#1283d6 55%,#39a7e8);color:#fff}
-.capa{text-align:center;padding:52px 20px 26px}
-.lua{width:118px;height:118px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8d6,#f6d365 55%,#e8a93d);border:4px solid rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font-size:52px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-h1{font-size:28px;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.35)}
-.sub{margin-top:8px;font-size:15px;opacity:.92}
-.links{max-width:430px;margin:10px auto 0;padding:0 20px 40px;display:flex;flex-direction:column;gap:14px}
-a.botao,button.botao{display:flex;align-items:center;gap:12px;background:#fff;color:#111;text-decoration:none;font-weight:700;font-size:17px;padding:16px 20px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.22);border:none;width:100%;cursor:pointer}
-a.botao:active,button.botao:active{transform:scale(.98)}
-.icone{font-size:22px;width:28px;text-align:center}
-.texto{flex:1;text-align:center;margin-right:28px}
-.insta{text-align:center;margin-top:6px}
-.insta a{color:#fff;text-decoration:none;font-size:15px;font-weight:600}
-footer{text-align:center;font-size:12px;opacity:.75;padding-bottom:26px}
-.formulario{display:none;background:rgba(255,255,255,.96);color:#123;border-radius:22px;padding:20px;box-shadow:0 10px 28px rgba(0,0,0,.25)}
-.formulario.aberto{display:block}
-.formulario h2{font-size:20px;margin-bottom:6px;color:#0b5fa5}
-.formulario p{font-size:14px;color:#456;margin-bottom:14px}
-.campo{margin-bottom:12px}
-.campo label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px;color:#0b5fa5}
-.campo input,.campo select,.campo textarea{width:100%;padding:12px;border:1px solid #bcd;border-radius:12px;font-size:16px;background:#fff;color:#123}
-.dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.enviar{background:#25d366!important;color:#fff!important;justify-content:center;text-align:center}
-.fechar{background:none;border:none;color:#1283d6;font-weight:700;font-size:14px;width:100%;padding:10px;cursor:pointer}
+:root {
+  --azul: #092e50;
+  --azul2: #105b89;
+  --dourado: #f5cf83;
+  --branco: #ffffff;
+  --verde: #25d366;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  color: white;
+  background:
+    radial-gradient(ellipse at 50% 5%, rgba(53,135,183,.45), transparent 45%),
+    linear-gradient(160deg, #061d36 0%, #0b4168 48%, #126c9d 100%);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .18;
+  background-image:
+    radial-gradient(2px 2px at 20% 20%, white 99%, transparent),
+    radial-gradient(2px 2px at 80% 15%, white 99%, transparent),
+    radial-gradient(1px 1px at 40% 60%, white 99%, transparent),
+    radial-gradient(2px 2px at 70% 75%, white 99%, transparent),
+    radial-gradient(1px 1px at 15% 85%, white 99%, transparent);
+  background-size: 220px 220px;
+  z-index: 0;
+}
+
+.conteudo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 540px;
+  margin: auto;
+  padding: 45px 20px 25px;
+}
+
+.capa {
+  text-align: center;
+  padding-bottom: 28px;
+}
+
+.lua {
+  width: 125px;
+  height: 125px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  background: radial-gradient(circle at 35% 30%, #fffdf0, #f9df9b 55%, #d8a94c);
+  border: 4px solid rgba(255,255,255,.8);
+  box-shadow: 0 0 30px rgba(255,222,151,.35), 0 12px 35px rgba(0,0,0,.35);
+}
+
+.identificacao {
+  color: var(--dourado);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(29px, 7vw, 39px);
+  line-height: 1.12;
+  font-weight: 700;
+  text-shadow: 0 3px 15px rgba(0,0,0,.35);
+}
+
+.subtitulo {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255,255,255,.85);
+  margin-top: 14px;
+}
+
+.detalhe {
+  width: 65px;
+  height: 2px;
+  background: var(--dourado);
+  margin: 23px auto;
+  border-radius: 10px;
+}
+
+.frase {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 17px;
+  color: #f8dfad;
+  line-height: 1.5;
+}
+
+.acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.botao {
+  display: flex;
+  width: 100%;
+  min-height: 62px;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 19px;
+  border-radius: 17px;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.10);
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  transition: transform .2s, background .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.botao:active {
+  transform: scale(.98);
+}
+
+.icone {
+  width: 39px;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: rgba(255,255,255,.13);
+}
+
+.texto-botao {
+  flex: 1;
+  text-align: left;
+}
+
+.texto-botao strong {
+  display: block;
+  font-size: 16px;
+}
+
+.texto-botao small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  opacity: .75;
+  margin-top: 3px;
+}
+
+.seta {
+  color: var(--dourado);
+  font-size: 21px;
+}
+
+.botao-reserva {
+  background: linear-gradient(135deg, #f8dda5, #d9ad5c);
+  border: none;
+  color: #243b4d;
+  box-shadow: 0 9px 25px rgba(0,0,0,.23);
+}
+
+.botao-reserva .icone {
+  background: rgba(255,255,255,.35);
+}
+
+.botao-reserva .seta {
+  color: #243b4d;
+}
+
+.botao-reserva .texto-botao small {
+  opacity: .8;
+}
+
+.formulario {
+  display: none;
+  background: #fff;
+  color: #17344d;
+  padding: 23px 19px;
+  border-radius: 23px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.28);
+  margin: 2px 0 7px;
+  animation: aparecer .3s ease;
+}
+
+.formulario.aberto {
+  display: block;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-topo {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.form-icone {
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.form-topo h2 {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  color: var(--azul);
+}
+
+.form-topo p {
+  color: #687d8f;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 7px;
+}
+
+.separador {
+  height: 1px;
+  background: #e7edf2;
+  margin-bottom: 20px;
+}
+
+.campo {
+  margin-bottom: 15px;
+}
+
+.campo label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: #315c79;
+  margin-bottom: 7px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  display: block;
+  width: 100%;
+  min-height: 47px;
+  padding: 12px;
+  border: 1px solid #d7e1e9;
+  border-radius: 11px;
+  font-size: 16px;
+  color: #193a52;
+  background: #f8fafc;
+  outline: none;
+  transition: border .2s, box-shadow .2s;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-color: #2584b8;
+  box-shadow: 0 0 0 3px rgba(37,132,184,.12);
+}
+
+.campo textarea {
+  resize: vertical;
+  min-height: 75px;
+}
+
+.dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+
+.dica {
+  color: #718497;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: -3px 0 16px;
+}
+
+.enviar {
+  width: 100%;
+  border: none;
+  border-radius: 13px;
+  min-height: 55px;
+  background: linear-gradient(135deg, #24d366, #16a653);
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 17px rgba(37,211,102,.22);
+}
+
+.enviar:active {
+  transform: scale(.98);
+}
+
+.fechar {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #48728d;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 15px 5px 2px;
+  cursor: pointer;
+}
+
+.aviso {
+  text-align: center;
+  font-size: 11px;
+  color: #7890a2;
+  margin-top: 12px;
+}
+
+.redes {
+  text-align: center;
+  margin-top: 24px;
+}
+
+.redes a {
+  color: #f8dfad;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rodape {
+  text-align: center;
+  padding: 30px 10px 15px;
+  color: rgba(255,255,255,.58);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.rodape span {
+  display: block;
+  color: var(--dourado);
+  font-family: Georgia, serif;
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+@media(max-width:360px) {
+  .dupla {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .conteudo {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
 </style>
 </head>
+
 <body>
-<div class="capa">
-  <div class="lua">🌙</div>
-  <h1>Alugue o Sítio Luar do Sertão</h1>
-  <p class="sub">Piscina, quartos, cozinha, sala e área aberta 🌿</p>
-</div>
-<div class="links">
-  <button class="botao" id="abrirForm" type="button"><span class="icone">📅</span><span class="texto">Reserve sua hospedagem</span></button>
-  <div class="formulario" id="formulario">
-    <h2>📅 Reserve sua hospedagem</h2>
-    <p>Preencha os dados da sua reserva. E clique em enviar, a responsavel pelo controle de reservas Dalva será notificada no WhatsApp com sua data preferencial e pedidos — e é só tocar em enviar.</p>
-    <div class="campo"><label for="nome">Nome</label><input id="nome" type="text" placeholder="Ex.: Maria e João" autocomplete="name"></div>
-    <div class="dupla">
-      <div class="campo"><label for="data">Data de entrada</label><input id="data" type="date"></div>
-      <div class="campo"><label for="dias">Nº de diárias</label><input id="dias" type="number" min="1" max="30" placeholder="Ex.: 2"></div>
+
+<main class="conteudo">
+
+  <header class="capa">
+
+    <div class="lua">🌙</div>
+
+    <div class="identificacao">Um lugar especial</div>
+
+    <h1>Sítio Luar<br>do Sertão</h1>
+
+    <p class="subtitulo">
+      Piscina, quartos, cozinha, sala e área aberta 🌿
+    </p>
+
+    <div class="detalhe"></div>
+
+    <p class="frase">
+      "Momentos especiais merecem<br>
+      um lugar inesquecível."
+    </p>
+
+  </header>
+
+  <section class="acoes">
+
+    <button class="botao botao-reserva" id="abrirForm" type="button">
+      <span class="icone">📅</span>
+      <span class="texto-botao">
+        <strong>Reserve sua hospedagem</strong>
+        <small>Consulte datas e solicite sua reserva</small>
+      </span>
+      <span class="seta">›</span>
+    </button>
+
+    <div class="formulario" id="formulario">
+
+      <div class="form-topo">
+        <div class="form-icone">🌙</div>
+        <h2>Vamos planejar sua estadia?</h2>
+        <p>
+          Informe os detalhes da hospedagem
+          para encaminharmos sua solicitação à Dalva.
+        </p>
+      </div>
+
+      <div class="separador"></div>
+
+      <div class="campo">
+        <label for="nome">Seu nome completo *</label>
+        <input id="nome" type="text" placeholder="Como podemos chamar você?" autocomplete="name" required>
+      </div>
+
+      <div class="dupla">
+        <div class="campo">
+          <label for="data">Data de entrada *</label>
+          <input id="data" type="date" required>
+        </div>
+
+        <div class="campo">
+          <label for="dias">Nº de diárias *</label>
+          <input id="dias" type="number" min="1" max="30" placeholder="Ex.: 2" required>
+        </div>
+      </div>
+
+      <div class="dupla">
+        <div class="campo">
+          <label for="pessoas">Nº de hóspedes *</label>
+          <input id="pessoas" type="number" min="1" max="200" placeholder="Ex.: 20" required>
+        </div>
+
+        <div class="campo">
+          <label for="tipo">Tipo de hospedagem *</label>
+          <select id="tipo" required>
+            <option value="">Selecione</option>
+            <option>Aniversário</option>
+            <option>Casamento</option>
+            <option>Confraternização</option>
+            <option>Fim de semana em família</option>
+            <option>Retiro / encontro</option>
+            <option>Outro</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="obs">Pedidos especiais</label>
+        <textarea id="obs" rows="3" placeholder="Conte se precisa de mesas, cadeiras ou outros detalhes..."></textarea>
+      </div>
+
+      <p class="dica">
+        * Campos obrigatórios. A disponibilidade será verificada
+        pela responsável antes da confirmação da reserva.
+      </p>
+
+      <button class="enviar" id="enviar" type="button">
+        💬 ENCAMINHAR SOLICITAÇÃO
+      </button>
+
+      <p class="aviso">
+        Você será direcionado ao WhatsApp da Dalva.
+      </p>
+
+      <button class="fechar" id="fecharForm" type="button">
+        Fechar formulário
+      </button>
+
     </div>
-    <div class="dupla">
-      <div class="campo"><label for="pessoas">Nº de hóspedes</label><input id="pessoas" type="number" min="1" max="200" placeholder="Ex.: 20"></div>
-      <div class="campo"><label for="tipo">tipo de hospedagem</label>
-        <select id="tipo"><option value="">Selecione</option><option>Aniversário</option><option>Casamento</option><option>Confraternização</option><option>Fim de semana em família</option><option>Retiro / encontro</option><option>Outro</option></select></div>
-    </div>
-    <div class="campo"><label for="obs">Pedidos especiais (opcional)</label><textarea id="obs" rows="2" placeholder="Ex.: preciso de mesas e cadeiras"></textarea></div>
-    <button class="botao enviar" id="enviar" type="button">Confirmar reserva pelo WhatsApp</button>
-    <button class="fechar" id="fecharForm" type="button">Fechar</button>
+
+    <a class="botao"
+       href="https://www.google.com/maps/search/?api=1&query=S%C3%ADtio+Luar+do+Sert%C3%A3o"
+       target="_blank" rel="noopener">
+      <span class="icone">📍</span>
+      <span class="texto-botao">
+        <strong>Como chegar</strong>
+        <small>Encontre o caminho até o sítio</small>
+      </span>
+      <span class="seta">›</span>
+    </a>
+
+    <a class="botao"
+       href="https://wa.me/5537998372147?text=Ol%C3%A1!%20Vim%20pelo%20link%20da%20bio.%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20o%20aluguel%20do%20S%C3%ADtio%20Luar%20do%20Sert%C3%A3o."
+       target="_blank" rel="noopener">
+      <span class="icone">💬</span>
+      <span class="texto-botao">
+        <strong>Fale conosco</strong>
+        <small>Tire suas dúvidas pelo WhatsApp</small>
+      </span>
+      <span class="seta">›</span>
+    </a>
+
+  </section>
+
+  <div class="redes">
+    <a href="https://www.instagram.com/alugarluardosertao"
+       target="_blank" rel="noopener">
+      📷 @alugarluardosertao
+    </a>
   </div>
-  <a class="botao" href="https://www.google.com/maps/search/?api=1&query=S%C3%ADtio+Luar+do+Sert%C3%A3o" target="_blank" rel="noopener"><span class="icone">📍</span><span class="texto">Como chegar</span></a>
-  <a class="botao" href="https://wa.me/5537998372147?text=Ol%C3%A1!%20Vim%20pelo%20link%20da%20bio.%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20o%20aluguel%20do%20S%C3%ADtio%20Luar%20do%20Sert%C3%A3o." target="_blank" rel="noopener"><span class="icone">💬</span><span class="texto">WhatsApp</span></a>
-  <div class="insta"><a href="https://www.instagram.com/alugarluardosertao" target="_blank" rel="noopener">📷 @alugarluardosertao</a></div>
-</div>
-<footer>Sítio Luar do Sertão</footer>
+
+  <footer class="rodape">
+    <span>🌙 Sítio Luar do Sertão</span>
+    Um espaço para criar boas lembranças.
+  </footer>
+
+</main>
+
 <script>
-const form=document.getElementById('formulario');
-document.getElementById('abrirForm').onclick=()=>{form.classList.toggle('aberto');if(form.classList.contains('aberto'))form.scrollIntoView({behavior:'smooth',block:'center'});};
-document.getElementById('fecharForm').onclick=()=>form.classList.remove('aberto');
-document.getElementById('enviar').onclick=()=>{
-  const v=id=>document.getElementById(id).value.trim();
-  const nome=v('nome'),data=v('data'),dias=v('dias'),pessoas=v('pessoas'),tipo=v('tipo'),obs=v('obs');
-  let linhas=['Olá! Vim pelo link da bio e gostaria de informações sobre o aluguel do Sítio Luar do Sertão.',''];
-  if(nome)linhas.push('Nome: '+nome);
-  if(data){const[d]=[data.split('-')];linhas.push('Data desejada: '+d[2]+'/'+d[1]+'/'+d[0]);}
-  if(dias)linhas.push('Quantidade de dias: '+dias);
-  if(pessoas)linhas.push('Quantidade de pessoas: '+pessoas);
-  if(tipo)linhas.push('Tipo de evento: '+tipo);
-  if(obs)linhas.push('Observações: '+obs);
-  window.open('https://wa.me/5537998372147?text='+encodeURIComponent(linhas.join('\n')),'_blank');
-};
+document.addEventListener('DOMContentLoaded', function() {
+
+  const form = document.getElementById('formulario');
+  const abrir = document.getElementById('abrirForm');
+  const fechar = document.getElementById('fecharForm');
+  const enviar = document.getElementById('enviar');
+  const campoData = document.getElementById('data');
+
+  // DATA MÍNIMA: HOJE
+  const hoje = new Date();
+  const ano = hoje.getFullYear();
+  const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+  const dia = String(hoje.getDate()).padStart(2, '0');
+
+  campoData.min = ano + '-' + mes + '-' + dia;
+
+  // ABRIR E FECHAR FORMULÁRIO
+  abrir.addEventListener('click', function() {
+
+    const estaAberto = form.classList.contains('aberto');
+
+    if(estaAberto) {
+      form.classList.remove('aberto');
+      return;
+    }
+
+    form.classList.add('aberto');
+
+    setTimeout(function() {
+      form.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+    }, 100);
+
+  });
+
+  fechar.addEventListener('click', function() {
+
+    form.classList.remove('aberto');
+
+    abrir.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    });
+
+  });
+
+  // ENCAMINHAR RESERVA
+  enviar.addEventListener('click', function() {
+
+    const v = function(id) {
+      return document.getElementById(id).value.trim();
+    };
+
+    const nome = v('nome');
+    const data = v('data');
+    const dias = v('dias');
+    const pessoas = v('pessoas');
+    const tipo = v('tipo');
+    const obs = v('obs');
+
+    // CAMPOS OBRIGATÓRIOS
+    if(!nome || !data || !dias || !pessoas || !tipo) {
+      alert('Por favor, preencha todos os campos obrigatórios da reserva.');
+      return;
+    }
+
+    if(
+      !Number.isInteger(Number(dias)) ||
+      Number(dias) < 1 ||
+      Number(dias) > 30 ||
+      !Number.isInteger(Number(pessoas)) ||
+      Number(pessoas) < 1 ||
+      Number(pessoas) > 200
+    ) {
+      alert('Confira o número de diárias e a quantidade de hóspedes.');
+      return;
+    }
+
+    // VALIDAR DATA
+    const partes = data.split('-');
+
+    const dataEscolhida = new Date(
+      Number(partes[0]),
+      Number(partes[1]) - 1,
+      Number(partes[2])
+    );
+
+    const dataAtual = new Date(
+      hoje.getFullYear(),
+      hoje.getMonth(),
+      hoje.getDate()
+    );
+
+    if(
+      dataEscolhida < dataAtual ||
+      dataEscolhida.getFullYear() !== Number(partes[0]) ||
+      dataEscolhida.getMonth() !== Number(partes[1]) - 1 ||
+      dataEscolhida.getDate() !== Number(partes[2])
+    ) {
+      alert('Escolha uma data de entrada válida.');
+      return;
+    }
+
+    const dataFormatada =
+      partes[2] + '/' + partes[1] + '/' + partes[0];
+
+    // MENSAGEM PROFISSIONAL PARA DALVA
+    let linhas = [
+      '🌙 *SOLICITAÇÃO DE RESERVA*',
+      '*SÍTIO LUAR DO SERTÃO*',
+      '',
+      'Olá, Dalva! Tudo bem?',
+      '',
+      'Gostaria de encaminhar minha solicitação de reserva e verificar a disponibilidade do sítio.',
+      '',
+      '📋 *DADOS DA HOSPEDAGEM*',
+      '',
+      '*Nome do responsável:* ' + nome,
+      '*Data de entrada:* ' + dataFormatada,
+      '*Quantidade de diárias:* ' + dias,
+      '*Quantidade de hóspedes:* ' + pessoas,
+      '*Finalidade da hospedagem:* ' + tipo
+    ];
+
+    if(obs) {
+      linhas.push('');
+      linhas.push('📝 *PEDIDOS E OBSERVAÇÕES*');
+      linhas.push('');
+      linhas.push(obs);
+    }
+
+    linhas.push('');
+    linhas.push('📌 *PRÓXIMAS ETAPAS*');
+    linhas.push('');
+    linhas.push('Gostaria de verificar a disponibilidade para o período informado e receber as orientações para dar continuidade à reserva.');
+    linhas.push('');
+    linhas.push('Fico no aguardo do retorno para alinharmos os detalhes e a confirmação.');
+    linhas.push('');
+    linhas.push('Muito obrigado(a)!');
+
+    const mensagem = encodeURIComponent(linhas.join('\n'));
+
+    const link =
+      'https://wa.me/5537998372147?text=' + mensagem;
+
+    // ABRIR WHATSAPP
+    window.location.href = link;
+
+  });
+
+});
 </script>
+
 </body>
 </html>
