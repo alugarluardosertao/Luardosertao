@@ -25,10 +25,10 @@ a.botao:active,button.botao:active{transform:scale(.98)}
 footer{text-align:center;font-size:12px;opacity:.75;padding-bottom:26px}
 .formulario{display:none;background:rgba(255,255,255,.96);color:#123;border-radius:22px;padding:20px;box-shadow:0 10px 28px rgba(0,0,0,.25)}
 .formulario.aberto{display:block}
-.formulario h2{font-size:19px;margin-bottom:6px}
+.formulario h2{font-size:20px;margin-bottom:6px;color:#0b5fa5}
 .formulario p{font-size:14px;color:#456;margin-bottom:14px}
 .campo{margin-bottom:12px}
-.campo label{display:block;font-size:14px;font-weight:700;margin-bottom:5px}
+.campo label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px;color:#0b5fa5}
 .campo input,.campo select,.campo textarea{width:100%;padding:12px;border:1px solid #bcd;border-radius:12px;font-size:16px;background:#fff;color:#123}
 .dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .enviar{background:#25d366!important;color:#fff!important;justify-content:center;text-align:center}
@@ -42,25 +42,26 @@ footer{text-align:center;font-size:12px;opacity:.75;padding-bottom:26px}
   <p class="sub">Piscina, quartos, cozinha, sala e área aberta 🌿</p>
 </div>
 <div class="links">
-  <button class="botao" id="abrirForm" type="button"><span class="icone">💬</span><span class="texto">WhatsApp</span></button>
+  <button class="botao" id="abrirForm" type="button"><span class="icone">📅</span><span class="texto">Reserve sua hospedagem</span></button>
   <div class="formulario" id="formulario">
-    <h2>Consultar disponibilidade</h2>
-    <p>Preencha rapidinho que a mensagem já vai pronta pra Dalva no WhatsApp.</p>
-    <div class="campo"><label for="nome">Seu nome</label><input id="nome" type="text" placeholder="Ex.: Maria" autocomplete="name"></div>
+    <h2>📅 Reserve sua hospedagem</h2>
+    <p>Preencha os dados da sua reserva. E clique em enviar, a responsavel pelo controle de reservas Dalva será notificada no WhatsApp com sua data preferencial e pedidos — e é só tocar em enviar.</p>
+    <div class="campo"><label for="nome">Nome</label><input id="nome" type="text" placeholder="Ex.: Maria e João" autocomplete="name"></div>
     <div class="dupla">
-      <div class="campo"><label for="data">Data que você quer</label><input id="data" type="date"></div>
-      <div class="campo"><label for="dias">Quantos dias?</label><input id="dias" type="number" min="1" max="30" placeholder="Ex.: 2"></div>
+      <div class="campo"><label for="data">Data de entrada</label><input id="data" type="date"></div>
+      <div class="campo"><label for="dias">Nº de diárias</label><input id="dias" type="number" min="1" max="30" placeholder="Ex.: 2"></div>
     </div>
     <div class="dupla">
-      <div class="campo"><label for="pessoas">Quantas pessoas?</label><input id="pessoas" type="number" min="1" max="200" placeholder="Ex.: 20"></div>
-      <div class="campo"><label for="tipo">Tipo de evento</label>
+      <div class="campo"><label for="pessoas">Nº de hóspedes</label><input id="pessoas" type="number" min="1" max="200" placeholder="Ex.: 20"></div>
+      <div class="campo"><label for="tipo">tipo de hospedagem</label>
         <select id="tipo"><option value="">Selecione</option><option>Aniversário</option><option>Casamento</option><option>Confraternização</option><option>Fim de semana em família</option><option>Retiro / encontro</option><option>Outro</option></select></div>
     </div>
-    <div class="campo"><label for="obs">Algo mais? (opcional)</label><textarea id="obs" rows="2" placeholder="Ex.: preciso de mesas e cadeiras"></textarea></div>
-    <button class="botao enviar" id="enviar" type="button">Enviar pelo WhatsApp</button>
+    <div class="campo"><label for="obs">Pedidos especiais (opcional)</label><textarea id="obs" rows="2" placeholder="Ex.: preciso de mesas e cadeiras"></textarea></div>
+    <button class="botao enviar" id="enviar" type="button">Confirmar reserva pelo WhatsApp</button>
     <button class="fechar" id="fecharForm" type="button">Fechar</button>
   </div>
   <a class="botao" href="https://www.google.com/maps/search/?api=1&query=S%C3%ADtio+Luar+do+Sert%C3%A3o" target="_blank" rel="noopener"><span class="icone">📍</span><span class="texto">Como chegar</span></a>
+  <a class="botao" href="https://wa.me/5537998372147?text=Ol%C3%A1!%20Vim%20pelo%20link%20da%20bio.%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20o%20aluguel%20do%20S%C3%ADtio%20Luar%20do%20Sert%C3%A3o." target="_blank" rel="noopener"><span class="icone">💬</span><span class="texto">WhatsApp</span></a>
   <div class="insta"><a href="https://www.instagram.com/alugarluardosertao" target="_blank" rel="noopener">📷 @alugarluardosertao</a></div>
 </div>
 <footer>Sítio Luar do Sertão</footer>
