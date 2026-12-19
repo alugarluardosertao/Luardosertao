@@ -35,7 +35,7 @@ input,select,textarea{width:100%;padding:13px;font-size:17px;border:1px solid #b
 <main>
 <section id="inicio" class="tela ativa">
 <h1>🌙 Luar do Sertão — Sistema interno</h1>
-<button class="grande" onclick="mostrar('cadastro')">📝 Registro de hóspedes</button>
+<button class="grande" onclick="novaReserva()">📝 Registro de hóspedes</button>
 <button class="grande" onclick="mostrar('calendario')">📅 Calendário</button>
 <button class="grande" onclick="mostrar('consulta')">🗂️ Consulta de registros</button>
 </section>
@@ -65,7 +65,7 @@ input,select,textarea{width:100%;padding:13px;font-size:17px;border:1px solid #b
 <label>Origem</label>
 <select id="origem"><option>Direto</option><option>Página do sítio</option><option>WhatsApp</option><option>Instagram</option><option>Indicação</option><option>Outro</option></select>
 <label>Observações</label><textarea id="observacoes" rows="3"></textarea>
-<button  onclick="salvar()">SALVAR RESERVA</button>
+<button class="salvar" onclick="salvar()">SALVAR RESERVA</button>
 <p id="msg"></p>
 </section>
 
@@ -92,7 +92,16 @@ function chamar(acao,params){
   var q=new URLSearchParams(Object.assign({acao:acao,k:CHAVE},params||{}));
   return fetch(API+'?'+q.toString()).then(function(r){return r.json();});
 }
+function novaReserva(){
+  ['id','documento','nome','telefone','entrada','saida','valorTotal','valorPago','observacoes'].forEach(function(i){document.getElementById(i).value='';});
+  document.getElementById('acomodacao').selectedIndex=0;
+  document.getElementById('adultos').value=1;document.getElementById('criancas').value=0;
+  document.getElementById('status').selectedIndex=0;document.getElementById('origem').selectedIndex=0;
+  document.getElementById('msg').textContent='';mostrar('cadastro');
+}
 function salvar(){
+  if(!v('nome').trim()||!v('entrada')||!v('saida')){document.getElementById('msg').textContent='Preencha nome, entrada e saída antes de salvar.';return;}
+  if(v('saida')<=v('entrada')){document.getElementById('msg').textContent='A saída precisa ser depois da entrada.';return;}
   var dados={id:v('id'),nome:v('nome'),documento:v('documento'),telefone:v('telefone'),acomodacao:v('acomodacao'),entrada:v('entrada'),saida:v('saida'),adultos:v('adultos'),criancas:v('criancas'),valorTotal:v('valorTotal'),valorPago:v('valorPago'),status:v('status'),origem:v('origem'),observacoes:v('observacoes')};
   document.getElementById('msg').textContent='Salvando…';
   chamar('salvar',dados).then(function(r){
