@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Luar do Sertão — Sistema interno</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f3eafd;color:#3b2358}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{text-align:center;color:#5b2a86}
+h2{color:#5b2a86}
+.grande{display:block;width:100%;padding:22px;margin:14px 0;font-size:20px;border:0;border-radius:16px;background:#7b3fb3;color:#fff;cursor:pointer}
+.tela{display:none}.tela.ativa{display:block}
+.voltar{background:none;border:0;color:#5b2a86;font-size:16px;cursor:pointer;padding:8px 0}
+label{display:block;margin:14px 0 4px;font-weight:bold}
+input,select,textarea{width:100%;padding:13px;font-size:17px;border:1px solid #b79ade;border-radius:10px;background:#fff}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.salvar{width:100%;padding:18px;margin-top:22px;font-size:18px;font-weight:bold;border:0;border-radius:14px;background:#5b2a86;color:#fff;cursor:pointer}
+.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(91,42,134,.15);line-height:1.5}
+.card button{padding:10px 18px;margin:10px 8px 0 0;border:0;border-radius:10px;background:#7b3fb3;color:#fff;font-size:15px;cursor:pointer}
+.card button.excluir{background:#c0392b}
+.navcal{display:flex;align-items:center;justify-content:space-between}
+.navcal button{font-size:28px;background:none;border:0;color:#5b2a86;cursor:pointer;padding:6px 14px}
+.grade{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cab{text-align:center;font-weight:bold;color:#5b2a86;padding:6px 0;text-transform:capitalize}
+.dia{background:#fff;border-radius:8px;min-height:64px;padding:4px;font-size:13px}
+.dia.outro{opacity:.35}
+.res{background:#d9c2f5;border-radius:5px;padding:2px 4px;margin-top:3px;font-size:11px;overflow:hidden}
+#msg{font-weight:bold;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<section id="inicio" class="tela ativa">
+<h1>🌙 Luar do Sertão — Sistema interno</h1>
+<button class="grande" onclick="mostrar('cadastro')">📝 Registro de hóspedes</button>
+<button class="grande" onclick="mostrar('calendario')">📅 Calendário</button>
+<button class="grande" onclick="mostrar('consulta')">🗂️ Consulta de registros</button>
+</section>
+
+<section id="cadastro" class="tela">
+<button class="voltar" onclick="mostrar('inicio')">← Voltar ao início</button>
+<h2>Registro de hóspedes</h2>
+<input id="id" type="hidden"><input id="documento" type="hidden">
+<label>Nome</label><input id="nome">
+<label>Telefone</label><input id="telefone" type="tel">
+<label>Acomodação</label>
+<select id="acomodacao"><option>Sítio inteiro</option><option>Quarto 1</option><option>Quarto 2</option></select>
+<div class="dupla">
+<div><label>Entrada</label><input id="entrada" type="date"></div>
+<div><label>Saída</label><input id="saida" type="date"></div>
+</div>
+<div class="dupla">
+<div><label>Adultos</label><input id="adultos" type="number" min="1" value="1"></div>
+<div><label>Crianças</label><input id="criancas" type="number" min="0" value="0"></div>
+</div>
+<div class="dupla">
+<div><label>Valor total</label><input id="valorTotal" type="number" step="0.01" min="0"></div>
+<div><label>Valor pago</label><input id="valorPago" type="number" step="0.01" min="0"></div>
+</div>
+<label>Status</label>
+<select id="status"><option>Confirmada</option><option>Pré-reserva</option><option>Em andamento</option><option>Pendente de pagamento</option><option>Concluída</option><option>Cancelada</option></select>
+<label>Origem</label>
+<select id="origem"><option>Direto</option><option>Página do sítio</option><option>WhatsApp</option><option>Instagram</option><option>Indicação</option><option>Outro</option></select>
+<label>Observações</label><textarea id="observacoes" rows="3"></textarea>
+<button class="salvar" onclick="salvar()">SALVAR RESERVA</button>
+<p id="msg"></p>
+</section>
+
+<section id="consulta" class="tela">
+<button class="voltar" onclick="mostrar('inicio')">← Voltar ao início</button>
+<h2>Consulta de registros</h2>
+<div id="lista">Carregando…</div>
+</section>
+
+<section id="calendario" class="tela">
+<button class="voltar" onclick="mostrar('inicio')">← Voltar ao início</button>
+<div class="navcal"><button onclick="mudarMes(-1)">‹</button><h2 id="tituloMes"></h2><button onclick="mudarMes(1)">›</button></div>
+<div class="grade" id="grade"></div>
+</section>
+</main>
+<script>
+var API='https://script.google.com/macros/s/AKfycbzEWk3CyUn9Th52ZxlNlr0C3lwBDhSLzY8f775wvDyKutxFMK9xnMQBQ6KQrltFbI-j/exec';
+var CHAVE='luar-interno-7f3a9c';
+var reservas=[];var hoje=new Date();var anoCal=hoje.getFullYear();var mesCal=hoje.getMonth();
+function v(id){return document.getElementById(id).value;}
+function mostrar(id){['inicio','cadastro','consulta','calendario'].forEach(function(t){document.getElementById(t).classList.toggle('ativa',t===id);});if(id==='consulta'||id==='calendario')carregar();window.scrollTo(0,0);}
+function moeda(n){return (Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+function chamar(acao,params){
+  var q=new URLSearchParams(Object.assign({acao:acao,k:CHAVE},params||{}));
+  return fetch(API+'?'+q.toString()).then(function(r){return r.json();});
+}
+function salvar(){
+  var dados={id:v('id'),nome:v('nome'),documento:v('documento'),telefone:v('telefone'),acomodacao:v('acomodacao'),entrada:v('entrada'),saida:v('saida'),adultos:v('adultos'),criancas:v('criancas'),valorTotal:v('valorTotal'),valorPago:v('valorPago'),status:v('status'),origem:v('origem'),observacoes:v('observacoes')};
+  document.getElementById('msg').textContent='Salvando…';
+  chamar('salvar',dados).then(function(r){
+    if(r.ok){document.getElementById('id').value=r.id;document.getElementById('msg').textContent='Reserva salva com sucesso. ID: '+r.id;carregar();}
+    else{document.getElementById('msg').textContent='Erro: '+r.erro;}
+  }).catch(function(e){document.getElementById('msg').textContent='Erro: '+e.message;});
+}
+function carregar(){
+  chamar('listar').then(function(itens){reservas=itens||[];renderConsulta();renderCalendario();})
+  .catch(function(e){document.getElementById('lista').textContent='Erro ao carregar: '+e.message;});
+}
+function renderConsulta(){
+  var lista=document.getElementById('lista');lista.innerHTML='';
+  if(!reservas.length){lista.textContent='Nenhuma reserva.';return;}
+  reservas.forEach(function(r){
+    var div=document.createElement('div');div.className='card';
+    var saldo=(Number(r.valorTotal)||0)-(Number(r.valorPago)||0);
+    div.textContent=r.nome+' — '+r.acomodacao+' — '+r.entrada+' a '+r.saida+' — '+r.hospedes+' hóspede(s) — Total '+moeda(r.valorTotal)+' — Pago '+moeda(r.valorPago)+' — Saldo '+moeda(saldo)+' — '+r.status+' — '+(r.origem||'')+' — '+(r.telefone||'');
+    var b=document.createElement('button');b.textContent='Editar';b.onclick=function(){editar(r);};div.appendChild(b);
+    var x=document.createElement('button');x.className='excluir';x.textContent='🗑️ Excluir';
+    x.onclick=function(){if(confirm('Excluir a reserva de '+r.nome+'? Essa ação não tem volta.')){
+      chamar('excluir',{id:r.id}).then(function(res){if(res.ok)carregar();else alert('Erro: '+res.erro);})
+      .catch(function(e){alert('Erro: '+e.message);});
+    }};
+    div.appendChild(x);lista.appendChild(div);
+  });
+}
+function garantirOpcao(id,valor){
+  var s=document.getElementById(id);
+  if(valor&&![].some.call(s.options,function(o){return o.value===valor;})){var o=document.createElement('option');o.textContent=valor;s.appendChild(o);}
+  s.value=valor;
+}
+function editar(r){
+  document.getElementById('id').value=r.id||'';document.getElementById('documento').value=r.documento||'';
+  document.getElementById('nome').value=r.nome||'';document.getElementById('telefone').value=r.telefone||'';
+  garantirOpcao('acomodacao',r.acomodacao);
+  document.getElementById('entrada').value=r.entradaISO||'';document.getElementById('saida').value=r.saidaISO||'';
+  document.getElementById('adultos').value=r.adultos||1;document.getElementById('criancas').value=r.criancas||0;
+  document.getElementById('valorTotal').value=r.valorTotal||'';document.getElementById('valorPago').value=r.valorPago||'';
+  garantirOpcao('status',r.status);garantirOpcao('origem',r.origem);
+  document.getElementById('observacoes').value=r.observacoes||'';
+  document.getElementById('msg').textContent='';mostrar('cadastro');
+}
+function mudarMes(d){mesCal+=d;if(mesCal<0){mesCal=11;anoCal--;}if(mesCal>11){mesCal=0;anoCal++;}renderCalendario();}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function renderCalendario(){
+  var meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  document.getElementById('tituloMes').textContent=meses[mesCal]+' de '+anoCal;
+  var grade=document.getElementById('grade');grade.innerHTML='';
+  ['seg','ter','qua','qui','sex','sáb','dom'].forEach(function(d){var c=document.createElement('div');c.className='cab';c.textContent=d;grade.appendChild(c);});
+  var primeiro=new Date(anoCal,mesCal,1);
+  var inicio=new Date(anoCal,mesCal,1-((primeiro.getDay()+6)%7));
+  for(var i=0;i<42;i++){
+    var d=new Date(inicio.getFullYear(),inicio.getMonth(),inicio.getDate()+i);
+    var diaIso=iso(d);
+    var cel=document.createElement('div');cel.className='dia'+(d.getMonth()!==mesCal?' outro':'');cel.textContent=d.getDate();
+    reservas.filter(function(r){return r.status!=='Cancelada'&&r.entradaISO<=diaIso&&diaIso<r.saidaISO;}).forEach(function(r){
+      var s=document.createElement('div');s.className='res';s.textContent=r.nome;cel.appendChild(s);
+    });
+    grade.appendChild(cel);
+  }
+}
+carregar();
+</script>
+</body>
+</html>
