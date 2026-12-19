@@ -13,13 +13,13 @@ h1{text-align:center;color:#5b2a86}
 h2{color:#5b2a86}
 .grande{display:block;width:100%;padding:22px;margin:14px 0;font-size:20px;border:0;border-radius:16px;background:#7b3fb3;color:#fff;cursor:pointer}
 .tela{display:none}.tela.ativa{display:block}
-.voltar{background:none;border:0;color:#5b2a86;font-size:16px;cursor:pointer;padding:8px 0}
+.voltar{display:block;width:100%;background:#fff;border:2px solid #b79ade;border-radius:999px;color:#5b2a86;font-size:17px;font-weight:bold;cursor:pointer;padding:14px;margin-bottom:8px}
 label{display:block;margin:14px 0 4px;font-weight:bold}
 input,select,textarea{width:100%;padding:13px;font-size:17px;border:1px solid #b79ade;border-radius:10px;background:#fff}
 .dupla{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .salvar{width:100%;padding:18px;margin-top:22px;font-size:18px;font-weight:bold;border:0;border-radius:14px;background:#5b2a86;color:#fff;cursor:pointer}
 .card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(91,42,134,.15);line-height:1.5}
-.card button{padding:10px 18px;margin:10px 8px 0 0;border:0;border-radius:10px;background:#7b3fb3;color:#fff;font-size:15px;cursor:pointer}
+.card button{display:block;width:100%;padding:16px;margin:12px 0 0;border:0;border-radius:999px;background:#7b3fb3;color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
 .card button.excluir{background:#c0392b}
 .navcal{display:flex;align-items:center;justify-content:space-between}
 .navcal button{font-size:28px;background:none;border:0;color:#5b2a86;cursor:pointer;padding:6px 14px}
@@ -65,7 +65,7 @@ input,select,textarea{width:100%;padding:13px;font-size:17px;border:1px solid #b
 <label>Origem</label>
 <select id="origem"><option>Direto</option><option>Página do sítio</option><option>WhatsApp</option><option>Instagram</option><option>Indicação</option><option>Outro</option></select>
 <label>Observações</label><textarea id="observacoes" rows="3"></textarea>
-<button class="salvar" onclick="salvar()">SALVAR RESERVA</button>
+<button  onclick="salvar()">SALVAR RESERVA</button>
 <p id="msg"></p>
 </section>
 
